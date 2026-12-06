@@ -367,6 +367,199 @@ const snippets = [
     views: '8.9k',
     preview: `<style>body{display:flex;align-items:center;justify-content:center;height:100%;margin:0;background:#0a0e1a;font-family:monospace}.output{background:#111827;border:1px solid #1e2d45;border-radius:12px;padding:20px;color:#a8b4c8;font-size:.82rem;line-height:1.8}.cm{color:#4b5e7a}.kw{color:#7dd3fc}.fn{color:#c084fc}.str{color:#86efac}</style><div class="output"><span class="cm"># pip install requests</span><br><span class="kw">import</span> requests<br><br><span class="kw">def</span> <span class="fn">get_weather</span>(city):<br>&nbsp;&nbsp;key = <span class="str">"YOUR_API_KEY"</span><br>&nbsp;&nbsp;url = <span class="str">f"api.openweathermap.org/...&q={city}"</span><br>&nbsp;&nbsp;data = requests.get(url).json()<br>&nbsp;&nbsp;<span class="kw">return</span> data[<span class="str">'main'</span>][<span class="str">'temp'</span>]</div>`,
     code: `# pip install requests\nimport requests\n\ndef get_weather(city, api_key):\n    """Get current temperature for a city."""\n    url = (\n        f"https://api.openweathermap.org/data/2.5/weather"\n        f"?q={city}&appid={api_key}&units=metric"\n    )\n    response = requests.get(url)\n    data = response.json()\n    temp = data['main']['temp']\n    desc = data['weather'][0]['description']\n    return f"{city}: {temp}°C, {desc}"\n\nprint(get_weather("Karachi", "your_api_key_here"))`
+  },
+   
+  {
+    id: 46, lang: 'css',
+    title: 'Responsive Pricing Card',
+    desc: 'Modern pricing card with gradient styling and hover effect',
+    views: '0',
+    preview: `<style>
+    body{margin:0;height:100%;display:flex;align-items:center;justify-content:center;background:#0a0e1a;font-family:sans-serif;color:white}
+    .price{background:#111827;border:1px solid #3b82f6;border-radius:14px;padding:18px;width:180px;text-align:center;transition:transform .3s}
+    .price:hover{transform:translateY(-5px)}
+    h3{margin:0 0 8px;color:#60a5fa}
+    .amount{font-size:2rem;font-weight:bold;margin:8px}
+    p{font-size:.75rem;color:#9ca3af}
+    button{background:#3b82f6;color:white;border:0;padding:9px 18px;border-radius:7px;cursor:pointer}
+    </style>
+    <div class="price"><h3>Pro Plan</h3><div class="amount">$19</div><p>Per month · All features included</p><button>Choose Plan</button></div>`,
+    code: `.pricing-card {
+  background: #111827;
+  border: 1px solid #3b82f6;
+  border-radius: 14px;
+  padding: 24px;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+.pricing-card:hover {
+  transform: translateY(-5px);
+}
+.price {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #60a5fa;
+}
+button {
+  background: #3b82f6;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 7px;
+  cursor: pointer;
+}`
+  },
+  {
+    id: 47, lang: 'css',
+    title: 'Animated Notification Badge',
+    desc: 'Pulsing notification badge using CSS keyframe animation',
+    views: '0',
+    preview: `<style>
+    body{height:100%;margin:0;display:flex;align-items:center;justify-content:center;background:#0a0e1a;font-family:sans-serif}
+    .bell{position:relative;background:#1a2235;color:white;padding:18px 25px;border-radius:12px;font-size:1.2rem}
+    .badge{position:absolute;top:-7px;right:-7px;background:#ef4444;color:white;width:23px;height:23px;border-radius:50%;display:grid;place-items:center;font-size:.7rem;animation:pulse 1.5s infinite}
+    @keyframes pulse{50%{box-shadow:0 0 0 8px rgba(239,68,68,.15)}}
+    </style>
+    <div class="bell">Notifications <span class="badge">3</span></div>`,
+    code: `.notification {
+  position: relative;
+  display: inline-block;
+}
+.badge {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  background: #ef4444;
+  color: white;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  animation: pulse 1.5s infinite;
+}
+@keyframes pulse {
+  50% {
+    box-shadow: 0 0 0 8px rgba(239,68,68,.15);
+  }
+}`
+  },
+  {
+    id: 48, lang: 'js',
+    title: 'Debounce Function',
+    desc: 'Delay function execution until the user stops typing or triggering events',
+    views: '0',
+    preview: `<style>
+    body{margin:0;height:100%;display:flex;align-items:center;justify-content:center;background:#111827;font-family:sans-serif;color:white}
+    .box{width:230px;text-align:center}
+    input{width:90%;padding:10px;border:1px solid #3b82f6;border-radius:7px;background:#1a2235;color:white}
+    p{font-size:.8rem;color:#34d399}
+    </style>
+    <div class="box"><input id="searchDemo" placeholder="Type something..."><p id="status">Waiting for input...</p></div>
+    <script>
+    function debounce(fn,delay){let timer;return function(...args){clearTimeout(timer);timer=setTimeout(()=>fn.apply(this,args),delay)}}
+    const input=document.getElementById('searchDemo');
+    const status=document.getElementById('status');
+    input.addEventListener('input',debounce(()=>{status.textContent='Search: '+input.value},600));
+    <\/script>`,
+    code: `function debounce(callback, delay = 500) {
+  let timer;
+
+  return function (...args) {
+    clearTimeout(timer);
+
+    timer = setTimeout(() => {
+      callback.apply(this, args);
+    }, delay);
+  };
+}
+
+// Example:
+const search = debounce((query) => {
+  console.log('Searching:', query);
+}, 500);
+
+search('JavaScript');`
+  },
+  {
+    id: 49, lang: 'js',
+    title: 'Form Validation',
+    desc: 'Validate email and password fields with JavaScript',
+    views: '0',
+    preview: `<style>
+    body{margin:0;height:100%;display:flex;align-items:center;justify-content:center;background:#111827;font-family:sans-serif;color:white}
+    .form{width:220px}
+    input{width:100%;box-sizing:border-box;padding:9px;margin:5px 0;background:#1a2235;border:1px solid #374151;border-radius:6px;color:white}
+    button{width:100%;padding:9px;background:#3b82f6;color:white;border:0;border-radius:6px;cursor:pointer}
+    #message{font-size:.75rem;color:#34d399}
+    </style>
+    <form class="form" id="demoForm">
+    <input id="demoEmail" type="email" placeholder="Email address" required>
+    <input id="demoPass" type="password" placeholder="Password (6+ characters)" required>
+    <button>Validate</button><p id="message" aria-live="polite"></p>
+    </form>
+    <script>
+    document.getElementById('demoForm').addEventListener('submit',function(e){
+      e.preventDefault();
+      const email=document.getElementById('demoEmail').value;
+      const pass=document.getElementById('demoPass').value;
+      document.getElementById('message').textContent=
+      !email.includes('@')?'Enter a valid email':
+      pass.length<6?'Password must be at least 6 characters':'Form looks good!';
+    });
+    <\/script>`,
+    code: `function validateForm(email, password) {
+  const emailPattern = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
+
+  if (!emailPattern.test(email)) {
+    return 'Enter a valid email address';
+  }
+
+  if (password.length < 6) {
+    return 'Password must be at least 6 characters';
+  }
+
+  return 'Form looks good!';
+}
+
+console.log(
+  validateForm('hello@example.com', 'secret123')
+);`
+  },
+  {
+    id: 50, lang: 'python',
+    title: 'JSON File Handler',
+    desc: 'Save Python data to a JSON file and read it back',
+    views: '0',
+    preview: `<style>
+    body{margin:0;height:100%;display:flex;align-items:center;justify-content:center;background:#0a0e1a;font-family:monospace}
+    .output{background:#111827;border:1px solid #1e2d45;border-radius:12px;padding:18px;color:#a8b4c8;font-size:.78rem;line-height:1.8}
+    .kw{color:#7dd3fc}.str{color:#86efac}.fn{color:#c084fc}
+    </style>
+    <div class="output">
+    <span class="kw">import</span> json<br><br>
+    data = {<span class="str">"name"</span>: <span class="str">"Alex"</span>}<br>
+    <span class="kw">with</span> open(<span class="str">"data.json"</span>,<span class="str">"w"</span>) <span class="kw">as</span> f:<br>
+    &nbsp;&nbsp;json.dump(data, f)<br><br>
+    print(<span class="str">"JSON saved!"</span>)
+    </div>`,
+    code: `import json
+
+data = {
+    "name": "Alex",
+    "language": "Python",
+    "active": True
+}
+
+# Save data to JSON
+with open("data.json", "w") as file:
+    json.dump(data, file, indent=4)
+
+# Read data from JSON
+with open("data.json", "r") as file:
+    loaded_data = json.load(file)
+
+print(loaded_data)`
   }
 ];
 
