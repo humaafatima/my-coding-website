@@ -560,7 +560,164 @@ with open("data.json", "r") as file:
     loaded_data = json.load(file)
 
 print(loaded_data)`
-  }
+  },
+   
+{
+  id: 51, lang: 'css',
+  title: 'Glassmorphism Card',
+  desc: 'Frosted glass effect with blur and transparent background',
+  views: '0',
+  preview: `<style>
+  body{margin:0;height:100%;display:grid;place-items:center;background:linear-gradient(135deg,#2563eb,#9333ea);font-family:sans-serif;color:white}
+  .glass{padding:25px;width:180px;text-align:center;border:1px solid #ffffff55;border-radius:16px;background:#ffffff20;backdrop-filter:blur(12px);box-shadow:0 8px 32px #0002}
+  </style>
+  <div class="glass"><h2>Hello!</h2><p>Glassmorphism UI Card</p></div>`,
+  code: `.glass-card {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 16px;
+  padding: 25px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+}`
+},
+{
+  id: 52, lang: 'js',
+  title: 'Animated Hamburger Menu',
+  desc: 'Toggle a mobile navigation menu with JavaScript',
+  views: '0',
+  preview: `<style>
+  body{margin:0;height:100%;display:grid;place-items:center;background:#111827;font-family:sans-serif;color:white}
+  .wrap{width:200px;text-align:center}
+  button{background:#1e293b;border:1px solid #3b82f6;border-radius:8px;padding:12px;color:white;font-size:20px;cursor:pointer}
+  #menu{display:none;margin-top:12px;background:#1a2235;padding:12px;border-radius:8px}
+  #menu.open{display:block}
+  #menu p{padding:5px}
+  </style>
+  <div class="wrap"><button id="menuBtn" aria-expanded="false" aria-controls="menu">☰ Menu</button><div id="menu"><p>Home</p><p>About</p><p>Contact</p></div></div>
+  <script>
+  const btn=document.getElementById('menuBtn');
+  const menu=document.getElementById('menu');
+  btn.addEventListener('click',()=>{
+    menu.classList.toggle('open');
+    btn.setAttribute('aria-expanded',menu.classList.contains('open'));
+  });
+  <\/script>`,
+  code: `const button = document.querySelector('.menu-btn');
+const menu = document.querySelector('.nav-menu');
+
+button.addEventListener('click', () => {
+  const isOpen = menu.classList.toggle('open');
+
+  button.setAttribute('aria-expanded', isOpen);
+});`
+},
+{
+  id: 53, lang: 'js',
+  title: 'JavaScript Modal Popup',
+  desc: 'Create a popup dialog with open and close actions',
+  views: '0',
+  preview: `<style>
+  body{margin:0;height:100%;display:grid;place-items:center;background:#111827;font-family:sans-serif;color:white}
+  button{padding:10px 18px;background:#3b82f6;color:white;border:0;border-radius:7px;cursor:pointer}
+  .modal{display:none;position:fixed;inset:0;background:#0009;place-items:center}
+  .modal.show{display:grid}
+  .box{background:#1a2235;padding:25px;border-radius:12px;text-align:center;width:200px}
+  </style>
+  <button id="openModal">Open Modal</button>
+  <div class="modal" id="modal"><div class="box"><h3>Hello!</h3><p>This is a modal popup.</p><button id="closeModal">Close</button></div></div>
+  <script>
+  const modal=document.getElementById('modal');
+  document.getElementById('openModal').onclick=()=>modal.classList.add('show');
+  document.getElementById('closeModal').onclick=()=>modal.classList.remove('show');
+  modal.onclick=e=>{if(e.target===modal)modal.classList.remove('show')};
+  <\/script>`,
+  code: `const modal = document.querySelector('.modal');
+const openBtn = document.querySelector('.open-modal');
+const closeBtn = document.querySelector('.close-modal');
+
+openBtn.addEventListener('click', () => {
+  modal.classList.add('show');
+});
+
+closeBtn.addEventListener('click', () => {
+  modal.classList.remove('show');
+});`
+},
+{
+  id: 54, lang: 'js',
+  title: 'Password Strength Checker',
+  desc: 'Check password strength based on length and character types',
+  views: '0',
+  preview: `<style>
+  body{margin:0;height:100%;display:grid;place-items:center;background:#111827;font-family:sans-serif;color:white}
+  .box{width:220px}
+  input{width:100%;box-sizing:border-box;padding:10px;background:#1a2235;border:1px solid #374151;border-radius:7px;color:white}
+  .bar{height:7px;background:#374151;border-radius:8px;margin-top:12px;overflow:hidden}
+  #fill{height:100%;width:0;transition:width .3s;background:#ef4444}
+  #label{font-size:12px;color:#9ca3af}
+  </style>
+  <div class="box"><input id="pass" type="password" placeholder="Enter password"><div class="bar"><div id="fill"></div></div><p id="label">Enter a password</p></div>
+  <script>
+  const pass=document.getElementById('pass');
+  const fill=document.getElementById('fill');
+  const label=document.getElementById('label');
+  pass.addEventListener('input',()=>{
+    const v=pass.value;
+    let score=0;
+    if(v.length>=8)score++;
+    if(/[A-Z]/.test(v))score++;
+    if(/[0-9]/.test(v))score++;
+    if(/[^A-Za-z0-9]/.test(v))score++;
+    fill.style.width=(score*25)+'%';
+    fill.style.background=['#ef4444','#f97316','#eab308','#22c55e','#10b981'][score];
+    label.textContent=['Very weak','Weak','Fair','Good','Strong'][score];
+  });
+  <\/script>`,
+  code: `function checkPasswordStrength(password) {
+  let score = 0;
+
+  if (password.length >= 8) score++;
+  if (/[A-Z]/.test(password)) score++;
+  if (/[0-9]/.test(password)) score++;
+  if (/[^A-Za-z0-9]/.test(password)) score++;
+
+  return ['Very weak', 'Weak', 'Fair', 'Good', 'Strong'][score];
+}
+
+console.log(checkPasswordStrength('Hello123!'));`
+},
+{
+  id: 55, lang: 'js',
+  title: 'Dark and Light Mode Toggle',
+  desc: 'Switch between dark and light themes with one click',
+  views: '0',
+  preview: `<style>
+  body{margin:0;height:100%;display:grid;place-items:center;background:#111827;font-family:sans-serif;transition:.3s}
+  .box{padding:25px;border-radius:12px;background:#1f2937;color:white;text-align:center;transition:.3s}
+  .box.light{background:#f3f4f6;color:#111827}
+  button{padding:10px 16px;border:0;border-radius:7px;cursor:pointer}
+  </style>
+  <div class="box" id="themeBox"><h3>Theme Demo</h3><p>Switch your theme</p><button id="themeBtn">Toggle Theme</button></div>
+  <script>
+  const box=document.getElementById('themeBox');
+  document.getElementById('themeBtn').addEventListener('click',()=>{
+    box.classList.toggle('light');
+  });
+  <\/script>`,
+  code: `const themeButton = document.querySelector('.theme-toggle');
+
+themeButton.addEventListener('click', () => {
+  document.body.classList.toggle('light-mode');
+
+  const isLight = document.body.classList.contains('light-mode');
+
+  themeButton.textContent = isLight
+    ? 'Switch to Dark Mode'
+    : 'Switch to Light Mode';
+});`
+},
 ];
 
 
