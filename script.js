@@ -718,6 +718,178 @@ themeButton.addEventListener('click', () => {
     : 'Switch to Light Mode';
 });`
 },
+   
+{
+  id: 56, lang: 'js',
+  title: 'JavaScript Image Slider',
+  desc: 'Simple image slider with next and previous controls',
+  views: '0',
+  preview: `<style>
+  body{margin:0;height:100%;display:grid;place-items:center;background:#111827;font-family:sans-serif;color:white}
+  .slider{width:220px;text-align:center}
+  .photo{height:105px;border-radius:10px;display:grid;place-items:center;font-size:2.5rem;background:linear-gradient(135deg,#2563eb,#9333ea)}
+  button{margin:10px 5px;padding:8px 14px;background:#3b82f6;color:white;border:0;border-radius:6px;cursor:pointer}
+  </style>
+  <div class="slider"><div class="photo" id="slide">🌄</div><p id="number">Image 1 of 3</p><button id="prev">Previous</button><button id="next">Next</button></div>
+  <script>
+  const slides=['🌄','🌊','🌲'];
+  let current=0;
+  function show(){document.getElementById('slide').textContent=slides[current];document.getElementById('number').textContent='Image '+(current+1)+' of 3'}
+  document.getElementById('next').onclick=()=>{current=(current+1)%slides.length;show()};
+  document.getElementById('prev').onclick=()=>{current=(current-1+slides.length)%slides.length;show()};
+  <\/script>`,
+  code: `const images = ['image1.jpg', 'image2.jpg', 'image3.jpg'];
+let current = 0;
+
+function showImage() {
+  document.querySelector('.slider img').src = images[current];
+}
+
+function nextImage() {
+  current = (current + 1) % images.length;
+  showImage();
+}
+
+function previousImage() {
+  current = (current - 1 + images.length) % images.length;
+  showImage();
+}`
+},
+{
+  id: 57, lang: 'js',
+  title: 'JavaScript Countdown Timer',
+  desc: 'Create a countdown timer with start and reset controls',
+  views: '0',
+  preview: `<style>
+  body{margin:0;height:100%;display:grid;place-items:center;background:#111827;font-family:sans-serif;color:white}
+  .box{text-align:center;background:#1a2235;padding:20px;border-radius:12px}
+  #time{font-size:2rem;color:#60a5fa;margin:10px}
+  button{padding:8px 15px;border:0;border-radius:6px;background:#3b82f6;color:white;cursor:pointer}
+  </style>
+  <div class="box"><h3>Countdown</h3><div id="time">00:10</div><button id="start">Start</button><button id="reset">Reset</button></div>
+  <script>
+  let seconds=10,timer=null;
+  const time=document.getElementById('time');
+  function render(){time.textContent='00:'+String(seconds).padStart(2,'0')}
+  document.getElementById('start').onclick=()=>{
+    if(timer)return;
+    timer=setInterval(()=>{seconds--;render();if(seconds<=0){clearInterval(timer);timer=null;time.textContent='Time up!'}},1000);
+  };
+  document.getElementById('reset').onclick=()=>{clearInterval(timer);timer=null;seconds=10;render()};
+  <\/script>`,
+  code: `let seconds = 60;
+
+const timer = setInterval(() => {
+  seconds--;
+
+  console.log(seconds);
+
+  if (seconds <= 0) {
+    clearInterval(timer);
+    console.log('Time is up!');
+  }
+}, 1000);`
+},
+{
+  id: 58, lang: 'css',
+  title: 'Animated Dropdown Menu',
+  desc: 'A clean dropdown menu with smooth CSS animation',
+  views: '0',
+  preview: `<style>
+  body{margin:0;height:100%;display:grid;place-items:center;background:#111827;font-family:sans-serif;color:white}
+  .wrap{position:relative}
+  button{padding:11px 20px;background:#3b82f6;border:0;border-radius:7px;color:white;cursor:pointer}
+  .menu{position:absolute;top:45px;left:0;width:150px;background:#1a2235;border:1px solid #374151;border-radius:8px;overflow:hidden;opacity:0;transform:translateY(-8px);pointer-events:none;transition:.25s}
+  .menu.open{opacity:1;transform:translateY(0);pointer-events:auto}
+  .menu a{display:block;padding:10px;color:white;text-decoration:none;font-size:13px}
+  .menu a:hover{background:#263752}
+  </style>
+  <div class="wrap"><button id="dropBtn">Select Menu ▼</button><div class="menu" id="dropMenu"><a href="#">Home</a><a href="#">Services</a><a href="#">About</a><a href="#">Contact</a></div></div>
+  <script>
+  document.getElementById('dropBtn').onclick=()=>document.getElementById('dropMenu').classList.toggle('open');
+  <\/script>`,
+  code: `.dropdown {
+  position: relative;
+}
+
+.dropdown-menu {
+  opacity: 0;
+  transform: translateY(-8px);
+  pointer-events: none;
+  transition: all 0.25s ease;
+}
+
+.dropdown:hover .dropdown-menu,
+.dropdown:focus-within .dropdown-menu {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}`
+},
+{
+  id: 59, lang: 'python',
+  title: 'Python Password Generator',
+  desc: 'Generate secure random passwords using Python secrets',
+  views: '0',
+  preview: `<style>
+  body{margin:0;height:100%;display:grid;place-items:center;background:#111827;color:white;font-family:sans-serif}
+  .box{width:220px;text-align:center;background:#1a2235;padding:18px;border-radius:12px}
+  .result{padding:10px;background:#0a0e1a;border-radius:6px;font-family:monospace;color:#34d399;word-break:break-all}
+  </style>
+  <div class="box"><h3>Python Password Generator</h3><div class="result">secrets.token_urlsafe(12)</div><p style="font-size:11px;color:#9ca3af">Uses Python's secure secrets module</p></div>`,
+  code: `import secrets
+import string
+
+def generate_password(length=16):
+    characters = (
+        string.ascii_letters
+        + string.digits
+        + string.punctuation
+    )
+
+    return ''.join(
+        secrets.choice(characters)
+        for _ in range(length)
+    )
+
+print(generate_password())`
+},
+{
+  id: 60, lang: 'js',
+  title: 'Copy to Clipboard',
+  desc: 'Copy text to clipboard with JavaScript Clipboard API',
+  views: '0',
+  preview: `<style>
+  body{margin:0;height:100%;display:grid;place-items:center;background:#111827;color:white;font-family:sans-serif}
+  .box{width:220px;text-align:center}
+  input{width:100%;box-sizing:border-box;padding:10px;background:#1a2235;border:1px solid #374151;border-radius:6px;color:white;margin-bottom:10px}
+  button{padding:9px 18px;background:#3b82f6;border:0;border-radius:6px;color:white;cursor:pointer}
+  #status{font-size:12px;color:#34d399}
+  </style>
+  <div class="box"><input id="copyText" value="Hello, SnipVault!"><button id="copyBtn">Copy Text</button><p id="status">Ready to copy</p></div>
+  <script>
+  document.getElementById('copyBtn').onclick=async()=>{
+    const input=document.getElementById('copyText');
+    try{
+      await navigator.clipboard.writeText(input.value);
+      document.getElementById('status').textContent='Copied successfully!';
+    }catch(e){
+      input.select();
+      document.getElementById('status').textContent='Select and copy with Ctrl+C';
+    }
+  };
+  <\/script>`,
+  code: `async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    console.log('Copied successfully!');
+  } catch (error) {
+    console.error('Clipboard access failed:', error);
+  }
+}
+
+copyText('Hello, SnipVault!');`
+},
 ];
 
 
