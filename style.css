@@ -270,17 +270,20 @@ h1 em {
 
 /* ── Snippet Cards ── */
 article.card {
-  background:  var(--bg2);
-  border:      1px solid var(--border);
+  background: var(--bg2);
+  border: 1px solid var(--border);
   border-radius: var(--radius);
-  overflow:    hidden;
-  transition:  border-color 0.2s, transform 0.2s;
-  display:     flex;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease,
+              border-color 0.3s ease;
+  display: flex;
   flex-direction: column;
 }
+
 article.card:hover {
-  border-color: #2d4a7a;
-  transform:    translateY(-2px);
+  border-color: var(--accent);
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
 }
 
 .card-header { padding: 1rem 1.25rem 0.75rem; }
