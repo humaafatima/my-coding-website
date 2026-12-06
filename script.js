@@ -386,11 +386,20 @@ function renderSnippets() {
       || (currentLang === 'html' && s.lang === 'css')
       || (currentLang === 'css'  && s.lang === 'html');
 
-    const q = searchQuery.toLowerCase();
-    const matchSearch =
-      !q
-      || s.title.toLowerCase().includes(q)
-      || s.desc.toLowerCase().includes(q);
+   
+const q = searchQuery.trim().toLowerCase();
+
+const searchableText = [
+  s.title,
+  s.desc,
+  s.code,
+  s.preview,
+  s.lang
+].join(' ').toLowerCase();
+
+const matchSearch =
+  !q || searchableText.includes(q);
+
 
     return matchLang && matchSearch;
   });
