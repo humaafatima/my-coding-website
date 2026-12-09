@@ -975,12 +975,20 @@ const matchSearch =
 
       <footer class="card-footer">
         <span class="card-views">&#128065; ${s.views}</span>
-        ${s.preview ? `
-        <button class="toggle-preview"
-          onclick="togglePreview(${s.id})"
-          aria-label="Toggle preview">
-          Hide preview
-        </button>` : ''}
+        <div class="card-actions">
+          <a class="open-snippet-btn"
+             href="snippet.html?id=${encodeURIComponent(s.id)}"
+             target="_blank" rel="noopener noreferrer"
+             aria-label="Open ${escHtml(s.title)} in a new tab">
+            Open snippet ↗
+          </a>
+          ${s.preview ? `
+          <button class="toggle-preview"
+            onclick="togglePreview(${s.id})"
+            aria-label="Toggle preview">
+            Hide preview
+          </button>` : ''}
+        </div>
       </footer>
     </article>`;
   }).join('');
@@ -1056,5 +1064,173 @@ function navFilter(lang) {
   renderSnippets();
 }
 
+/* ── Individual Snippet Page ── */
+function renderSnippetDetail() {
+  const root = document.getElementById('snippetDetail');
+  if (!root) return;
+
+  const params = new URLSearchParams(window.location.search);
+  const requestedId = Number(params.get('id'));
+  const snippet = snippets.find(item => item.id === requestedId);
+
+  if (!snippet) {
+    document.title = 'Snippet not found | SnipVault';
+    root.innerHTML = `
+      <section class="detail-empty">
+        <p class="detail-kicker">SNIPVAULT LIBRARY</p>
+        <h1>Snippet not found</h1>
+        <p>The link may be incorrect, or this snippet may no longer be available.</p>
+        <a class="detail-primary-btn" href="/">Back to all snippets</a>
+      </section>`;
+    return;
+  }
+
+  const language = snippet.lang === 'css' ? 'CSS / HTML'
+    : snippet.lang === 'js' ? 'JavaScript'
+    : snippet.lang === 'python' ? 'Python' : snippet.lang.toUpperCase();
+  const extension = snippet.lang === 'js' ? 'js'
+    : snippet.lang === 'python' ? 'py'
+    : snippet.lang === 'html' ? 'html' : 'css';
+
+  document.title = `${snippet.title} — Free Code Snippet | SnipVault`;
+
+  const previewSection = snippet.preview ? `
+    <section class="detail-section">
+      <div class="detail-section-heading">
+        <div>
+          <p class="detail-kicker">LIVE DEMO</p>
+          <h2>Live Preview</h2>
+        </div>
+        <button class="detail-secondary-btn" type="button"
+          onclick="openSnippetPreview(${snippet.id})">Open preview in new tab ↗</button>
+      </div>
+      <div class="detail-preview-frame">
+        <iframe
+          id="detailPreview"
+          title="${escHtml(snippet.title)} live preview"
+          sandbox="allow-scripts"
+          loading="eager"></iframe>
+      </div>
+    </section>` : '';
+
+  root.innerHTML = `
+    <section class="detail-hero">
+      <a class="back-link" href="/">← Back to SnipVault</a>
+      <p class="detail-kicker">FREE CODE SNIPPET · #${snippet.id}</p>
+      <div class="detail-title-row">
+        <div>
+          <span class="detail-language">${language}</span>
+          <h1>${escHtml(snippet.title)}</h1>
+          <p class="detail-description">${escHtml(snippet.desc)}</p>
+        </div>
+        <span class="detail-views">◉ ${escHtml(snippet.views)} views</span>
+      </div>
+      <div class="detail-actions">
+        <button class="detail-primary-btn" type="button"
+          onclick="copyDetailCode(${snippet.id}, this)">Copy Code</button>
+        <button class="detail-secondary-btn" type="button"
+          onclick="downloadSnippetCode(${snippet.id})">Download .${extension}</button>
+        <button class="detail-secondary-btn" type="button"
+          onclick="shareSnippet(${snippet.id})">Share Snippet</button>
+      </div>
+    </section>
+
+    ${previewSection}
+
+    <section class="detail-section">
+      <div class="detail-section-heading">
+        <div>
+          <p class="detail-kicker">SOURCE CODE</p>
+          <h2>Code</h2>
+        </div>
+        <span class="detail-code-language">${language}</span>
+      </div>
+      <div class="detail-code-panel">
+        <div class="detail-code-topbar">
+          <span>${escHtml(snippet.title)}.${extension}</span>
+          <button type="button" class="copy-btn"
+            onclick="copyDetailCode(${snippet.id}, this)">Copy</button>
+        </div>
+        <pre><code id="detailCode">${escHtml(snippet.code)}</code></pre>
+      </div>
+      <p class="detail-note">Tip: Copy the code into your project and adjust the selectors or values to fit your design.</p>
+    </section>
+
+    <section class="detail-bottom">
+      <h2>Explore more snippets</h2>
+      <p>Find more free HTML, CSS, JavaScript and Python resources in the SnipVault library.</p>
+      <a class="detail-primary-btn" href="/">Browse all snippets</a>
+    </section>`;
+
+  const frame = document.getElementById('detailPreview');
+  if (frame) frame.srcdoc = snippet.preview;
+}
+
+function copyDetailCode(id, button) {
+  const snippet = snippets.find(item => item.id === id);
+  if (!snippet || !button) return;
+  const originalLabel = button.dataset.originalLabel || button.textContent;
+  button.dataset.originalLabel = originalLabel;
+  navigator.clipboard.writeText(snippet.code).then(() => {
+    button.textContent = 'Copied!';
+    button.classList.add('copied');
+    window.setTimeout(() => {
+      button.textContent = originalLabel;
+      button.classList.remove('copied');
+    }, 1800);
+  }).catch(() => {
+    button.textContent = 'Copy failed';
+    window.setTimeout(() => button.textContent = originalLabel, 1800);
+  });
+}
+
+function downloadSnippetCode(id) {
+  const snippet = snippets.find(item => item.id === id);
+  if (!snippet) return;
+  const extension = snippet.lang === 'js' ? 'js'
+    : snippet.lang === 'python' ? 'py'
+    : snippet.lang === 'html' ? 'html' : 'css';
+  const blob = new Blob([snippet.code], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `${snippet.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.${extension}`;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function shareSnippet(id) {
+  const url = new URL(`snippet.html?id=${encodeURIComponent(id)}`, window.location.href).href;
+  if (navigator.share) {
+    navigator.share({ title: document.title, url }).catch(() => {});
+    return;
+  }
+  navigator.clipboard.writeText(url).then(() => {
+    const button = [...document.querySelectorAll('.detail-actions button')]
+      .find(item => item.textContent.includes('Share'));
+    if (button) {
+      button.textContent = 'Link copied!';
+      window.setTimeout(() => button.textContent = 'Share Snippet', 1800);
+    }
+  }).catch(() => window.prompt('Copy this snippet link:', url));
+}
+
+function openSnippetPreview(id) {
+  const snippet = snippets.find(item => item.id === id);
+  if (!snippet || !snippet.preview) return;
+  const previewWindow = window.open('', '_blank');
+  if (!previewWindow) return;
+  previewWindow.opener = null;
+  previewWindow.document.open();
+  previewWindow.document.write(snippet.preview);
+  previewWindow.document.close();
+}
+
 /* ── Init ── */
-renderSnippets();
+if (document.getElementById('snippetDetail')) {
+  renderSnippetDetail();
+} else if (document.getElementById('snippetGrid')) {
+  renderSnippets();
+}
