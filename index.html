@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="p:domain_verify" content="d869aa2386fc65da81a0dd5b2c8c9b29"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a0e1a">
+
+  <!-- Primary SEO -->
+  <title>SnipVault — Free HTML, CSS, JavaScript &amp; Python Code Snippets</title>
+  <meta name="description" content="Explore free HTML, CSS, JavaScript and Python code snippets with live previews. Search, copy and use ready-to-use code examples instantly.">
+  <meta name="keywords" content="free code snippets, HTML snippets, CSS snippets, JavaScript snippets, Python snippets, CSS animations, web development code">
+  <meta name="author" content="SnipVault">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://sniipvault.netlify.app/">
+
+  <!-- Open Graph: Facebook, LinkedIn, etc. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SnipVault — Free Code Snippets for Developers">
+  <meta property="og:description" content="Explore free HTML, CSS, JavaScript and Python code snippets with live previews. Copy and use instantly.">
+  <meta property="og:url" content="https://sniipvault.netlify.app/">
+  <meta property="og:site_name" content="SnipVault">
+  <meta property="og:locale" content="en_US">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="SnipVault — Free Code Snippets">
+  <meta name="twitter:description" content="Explore free HTML, CSS, JavaScript and Python code snippets with live previews.">
+
+  <!-- Schema.org Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "SnipVault",
+    "url": "https://sniipvault.netlify.app/",
+    "description": "Free HTML, CSS, JavaScript and Python code snippets with live previews"
+  }
+  </script>
+
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-HT5KDYYQSQ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-HT5KDYYQSQ');
+  </script>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Accessibility skip link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- HEADER -->
+  <header>
+    <nav aria-label="Main navigation">
+      <a href="/" class="logo" aria-label="SnipVault Home">
+        Snip<span>Vault</span>
+      </a>
+
+      <ul class="nav-links" role="list">
+        <li><a href="#snippets" onclick="navFilter('html')">HTML/CSS</a></li>
+        <li><a href="#snippets" onclick="navFilter('js')">JavaScript</a></li>
+        <li><a href="#snippets" onclick="navFilter('python')">Python</a></li>
+        <li><a href="#snippets" onclick="navFilter('all')">All</a></li>
+      </ul>
+
+      <a href="#snippets" class="nav-badge" onclick="navFilter('all')">
+        Browse All
+      </a>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main id="main-content">
+
+    <!-- HERO SECTION -->
+    <section class="hero" aria-labelledby="hero-heading">
+
+      <p class="hero-eyebrow">
+        Free code snippets &mdash; copy &amp; use instantly
+      </p>
+
+      <h1 id="hero-heading">
+        The snippet library<br>
+        developers <em>actually</em> use
+      </h1>
+
+      <p class="hero-sub">
+        Browse 60+ ready-to-use HTML, CSS, JavaScript &amp; Python snippets.
+        All free. All with live preview. No signup needed.
+      </p>
+
+      <!-- Search -->
+      <div class="search-wrap" role="search">
+        <span class="search-icon" aria-hidden="true">&#128269;</span>
+
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search snippets... e.g. navbar, button, calculator"
+          oninput="filterSnippets()"
+          aria-label="Search code snippets">
+      </div>
+
+      <!-- Stats -->
+      <div class="hero-stats" aria-label="Site statistics">
+
+        <div class="stat">
+          <p class="stat-n">60+</p>
+          <p class="stat-l">Snippets</p>
+        </div>
+
+        <div class="stat">
+          <p class="stat-n">4</p>
+          <p class="stat-l">Languages</p>
+        </div>
+
+        <div class="stat">
+          <p class="stat-n">100%</p>
+          <p class="stat-l">Free</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TOP ADVERTISEMENT SLOT -->
+    <aside class="ad-slot" aria-label="Advertisement">
+      <div class="ad-inner">
+        Advertisement
+        <span>Google AdSense will display here</span>
+      </div>
+    </aside>
+
+    <!-- LANGUAGE FILTERS -->
+    <section class="filters-wrap" aria-label="Filter snippets by language">
+
+      <p class="filters-label">Filter by language:</p>
+
+      <div class="filters" role="group" aria-label="Language filters">
+
+        <button
+          class="filter-btn active"
+          onclick="filterByLang('all', this)"
+          aria-pressed="true">
+
+          <span class="filter-dot" style="background:#6b7c99" aria-hidden="true"></span>
+          All Snippets
+        </button>
+
+        <button
+          class="filter-btn"
+          onclick="filterByLang('html', this)"
+          aria-pressed="false">
+
+          <span class="filter-dot" style="background:#fb923c" aria-hidden="true"></span>
+          HTML / CSS
+        </button>
+
+        <button
+          class="filter-btn"
+          onclick="filterByLang('js', this)"
+          aria-pressed="false">
+
+          <span class="filter-dot" style="background:#fbbf24" aria-hidden="true"></span>
+          JavaScript
+        </button>
+
+        <button
+          class="filter-btn"
+          onclick="filterByLang('python', this)"
+          aria-pressed="false">
+
+          <span class="filter-dot" style="background:#34d399" aria-hidden="true"></span>
+          Python
+        </button>
+
+      </div>
+    </section>
+
+    <!-- SNIPPETS GRID -->
+    <section id="snippets" aria-label="Code snippets">
+      <div class="snippet-grid" id="snippetGrid" role="list"></div>
+    </section>
+
+    <!-- BOTTOM ADVERTISEMENT SLOT -->
+    <aside class="ad-slot" aria-label="Advertisement">
+      <div class="ad-inner">
+        Advertisement
+        <span>Google AdSense will display here</span>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+
+    <p>
+      &copy; 2026 <strong>SnipVault</strong> &mdash;
+      Free code snippets for developers &nbsp;&middot;&nbsp;
+      <a href="#">About</a> &nbsp;&middot;&nbsp;
+      <a href="#">Contact</a>
+    </p>
+
+    <p style="margin-top: 6px;">
+      Built with &#10084;&#65039; for developers worldwide
+      &middot; HTML CSS JavaScript Python snippets
+    </p>
+
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+
+</body>
+</html>
