@@ -453,3 +453,154 @@ footer a:hover { text-decoration: underline; }
   .filters-wrap { padding: 0 1rem; }
   h1            { font-size: 1.8rem; }
 }
+
+/* ── Individual Snippet Page ── */
+.detail-main {
+  width: min(100% - 2rem, 1000px);
+  margin: 0 auto;
+  padding: 2.5rem 0 5rem;
+}
+.detail-hero {
+  padding: 1.5rem 0 2.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.back-link {
+  display: inline-block;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: .85rem;
+  margin-bottom: 2.5rem;
+}
+.back-link:hover { color: var(--accent2); }
+.detail-kicker {
+  color: var(--accent2);
+  font: 500 .7rem var(--font-code);
+  letter-spacing: .09em;
+  margin-bottom: .7rem;
+}
+.detail-title-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.detail-title-row h1 {
+  font-size: clamp(1.8rem, 4vw, 2.7rem);
+  margin: .65rem 0 .5rem;
+}
+.detail-language, .detail-code-language {
+  display: inline-block;
+  color: #93c5fd;
+  background: rgba(59,130,246,.13);
+  border: 1px solid rgba(59,130,246,.25);
+  border-radius: 99px;
+  padding: 4px 10px;
+  font: .7rem var(--font-code);
+}
+.detail-description { color: var(--muted); max-width: 650px; }
+.detail-views { color: var(--muted); font-size: .78rem; white-space: nowrap; }
+.detail-actions, .card-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .6rem;
+}
+.detail-actions { margin-top: 1.5rem; }
+.detail-primary-btn, .detail-secondary-btn, .open-snippet-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  border-radius: 7px;
+  padding: 9px 14px;
+  font: 500 .78rem var(--font-head);
+  text-decoration: none;
+  cursor: pointer;
+  transition: .2s ease;
+}
+.detail-primary-btn, .open-snippet-btn {
+  color: #fff;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+}
+.detail-primary-btn:hover, .open-snippet-btn:hover {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #fff;
+}
+.detail-secondary-btn {
+  color: var(--text);
+  background: var(--bg3);
+  border: 1px solid var(--border);
+}
+.detail-secondary-btn:hover { border-color: var(--accent2); color: var(--accent2); }
+.detail-section { padding: 2.25rem 0 0; }
+.detail-section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.detail-section-heading h2, .detail-bottom h2 { font-size: 1.25rem; }
+.detail-preview-frame {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  min-height: 340px;
+}
+.detail-preview-frame iframe {
+  display: block;
+  width: 100%;
+  height: 340px;
+  border: 0;
+  background: #fff;
+}
+.detail-code-panel {
+  border: 1px solid var(--border);
+  background: var(--bg2);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.detail-code-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font: .72rem var(--font-code);
+}
+.detail-code-panel pre {
+  max-height: none;
+  min-height: 120px;
+  padding: 1.25rem;
+  font-size: .82rem;
+  white-space: pre;
+}
+.detail-note { color: var(--muted); font-size: .75rem; margin-top: .75rem; }
+.detail-bottom {
+  margin-top: 3rem;
+  padding: 1.5rem;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.detail-bottom p { color: var(--muted); margin: .5rem 0 1rem; font-size: .85rem; }
+.detail-empty { text-align: center; padding: 5rem 1rem; }
+.detail-empty h1 { margin-bottom: .75rem; }
+.detail-empty p:not(.detail-kicker) { color: var(--muted); margin-bottom: 1.5rem; }
+
+.card-footer { gap: .75rem; flex-wrap: wrap; }
+.open-snippet-btn { padding: 6px 10px; font-size: .7rem; }
+.card-actions { justify-content: flex-end; }
+@media (max-width: 650px) {
+  .detail-main { width: min(100% - 1.25rem, 1000px); padding-top: 1.25rem; }
+  .detail-title-row { align-items: flex-start; flex-direction: column; }
+  .detail-section-heading { align-items: flex-start; flex-direction: column; }
+  .detail-preview-frame, .detail-preview-frame iframe { min-height: 280px; height: 280px; }
+  .detail-actions { align-items: stretch; }
+  .detail-actions > * { flex: 1 1 42%; }
+  .card-actions { justify-content: flex-start; }
+}
