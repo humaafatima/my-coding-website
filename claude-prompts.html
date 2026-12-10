@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a0e1a">
+<title>Claude Prompts &amp; XML Templates | SnipVault</title>
+<meta name="description" content="Try two free Claude XML prompts for frontend UI design and prompt improvement. Get all 10 production-ready templates in the Claude Mastery Pack.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://sniipvault.netlify.app/claude-prompts.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Claude XML Prompts | SnipVault">
+<meta property="og:description" content="Copy two free Claude XML prompts or unlock the complete 12-page Claude Mastery Pack.">
+<meta property="og:url" content="https://sniipvault.netlify.app/claude-prompts.html">
+<meta property="og:site_name" content="SnipVault">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.claude-page{--cp-width:980px}.claude-page main{max-width:var(--cp-width);margin:0 auto;padding:0 24px 76px}
+.cp-hero{text-align:center;padding:clamp(64px,10vw,112px) 0 56px}.cp-badge{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(59,130,246,.38);background:rgba(59,130,246,.10);color:#93c5fd;border-radius:99px;padding:8px 14px;font:600 .72rem var(--font-code);letter-spacing:.06em}
+.cp-hero h1{max-width:850px;margin:24px auto 18px;font-size:clamp(2.25rem,6vw,4.2rem);line-height:1.12;letter-spacing:-.045em}.cp-hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.cp-lead{max-width:760px;margin:0 auto;color:#aab7cc;font-size:clamp(1rem,2vw,1.12rem);line-height:1.85}.cp-hero-actions{margin-top:30px;display:flex;justify-content:center}
+.cp-btn{display:inline-flex;justify-content:center;align-items:center;gap:9px;padding:14px 22px;border:1px solid transparent;border-radius:9px;background:linear-gradient(100deg,#2563eb,#0891b2);color:#fff;text-decoration:none;font:700 .92rem var(--font-head);box-shadow:0 10px 30px rgba(37,99,235,.2);transition:transform .2s,box-shadow .2s,filter .2s;text-align:center}.cp-btn:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(37,99,235,.3);filter:brightness(1.08)}
+.cp-section-head{text-align:center;margin:10px auto 30px}.cp-kicker{color:var(--accent2);text-transform:uppercase;letter-spacing:.12em;font:700 .7rem var(--font-code)}.cp-section-head h2{margin:10px 0 8px;font-size:clamp(1.6rem,4vw,2.25rem);letter-spacing:-.035em}.cp-section-head p{color:var(--muted);font-size:.92rem}
+.cp-prompts{display:grid;gap:22px}.cp-card{overflow:hidden;background:linear-gradient(145deg,rgba(17,24,39,.98),rgba(15,23,42,.98));border:1px solid var(--border);border-radius:16px;box-shadow:0 16px 45px rgba(0,0,0,.16)}
+.cp-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding:22px 24px 18px;border-bottom:1px solid var(--border)}.cp-card-head h3{margin:0 0 6px;font-size:1.08rem;line-height:1.45}.cp-card-head p{margin:0;color:var(--muted);font-size:.82rem}.cp-number{flex:0 0 auto;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;color:#93c5fd;background:rgba(59,130,246,.13);font:700 .8rem var(--font-code)}
+.cp-code-wrap{position:relative;padding:18px 20px 20px}.cp-code-label{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;color:var(--muted);font:500 .72rem var(--font-code)}
+.cp-copy{flex:0 0 auto;border:1px solid #2c4668;border-radius:7px;background:#14233a;color:#bfdbfe;padding:8px 12px;cursor:pointer;font:600 .76rem var(--font-head);transition:all .18s}.cp-copy:hover{border-color:var(--accent);color:#fff;background:#1d3557}
+.cp-code{margin:0;padding:18px;max-height:430px;overflow:auto;border:1px solid #1d2d45;border-radius:10px;background:#080d17;color:#c3d2e8;white-space:pre-wrap;overflow-wrap:anywhere;font:.78rem/1.8 var(--font-code);tab-size:2}
+.cp-upsell{margin-top:62px;padding:clamp(26px,5vw,46px);border:1px solid rgba(59,130,246,.4);border-radius:18px;background:radial-gradient(ellipse at 100% 0%,rgba(6,182,212,.13),transparent 42%),linear-gradient(145deg,#111c30,#101827 65%,#0c1423);box-shadow:0 22px 60px rgba(0,0,0,.22)}
+.cp-upsell-top{display:flex;align-items:center;gap:10px;color:#93c5fd;font:700 .7rem var(--font-code);letter-spacing:.1em;text-transform:uppercase}.cp-upsell h2{margin:13px 0 12px;font-size:clamp(1.55rem,4vw,2.25rem);line-height:1.2;letter-spacing:-.035em}.cp-upsell>p{max-width:720px;color:#aab7cc;line-height:1.75;font-size:.93rem}
+.cp-includes{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 24px;margin:25px 0 30px;padding:0}.cp-includes li{position:relative;padding-left:25px;color:#d4deed;font-size:.88rem;line-height:1.6}.cp-includes li:before{content:"✓";position:absolute;left:0;top:0;color:#34d399;font-weight:800}
+.cp-upsell-actions{display:flex;align-items:center;flex-wrap:wrap;gap:14px}.cp-instant{color:var(--muted);font-size:.78rem}
+.cp-toast{position:fixed;left:50%;bottom:26px;z-index:9999;transform:translate(-50%,18px);opacity:0;pointer-events:none;padding:12px 18px;border:1px solid rgba(16,185,129,.45);border-radius:9px;background:#10271f;color:#a7f3d0;box-shadow:0 12px 35px rgba(0,0,0,.35);font:600 .83rem var(--font-head);transition:opacity .2s,transform .2s}.cp-toast.show{opacity:1;transform:translate(-50%,0)}.cp-footer-note{margin-top:28px;text-align:center;color:var(--muted);font-size:.78rem}
+@media(max-width:650px){.claude-page main{padding:0 16px 54px}.cp-hero{padding:58px 0 48px}.cp-card-head{padding:18px 17px 15px}.cp-code-wrap{padding:15px 14px 16px}.cp-code{font-size:.7rem;padding:14px;max-height:380px}.cp-includes{grid-template-columns:1fr;gap:11px}.cp-btn{width:100%}.cp-upsell-actions{align-items:stretch;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){.cp-btn,.cp-copy,.cp-toast{transition:none}}
+</style>
+</head>
+<body class="claude-page">
+<a href="#main-content" class="skip-link">Skip to main content</a>
+<header><nav aria-label="Main navigation">
+<a href="/" class="logo" aria-label="SnipVault Home">Snip<span>Vault</span></a>
+<ul class="nav-links" role="list">
+<li><a href="/#snippets">HTML/CSS</a></li><li><a href="/#snippets">JavaScript</a></li><li><a href="/#snippets">Python</a></li><li><a href="/claude-prompts.html" aria-current="page">Claude Prompts</a></li>
+</ul>
+<a href="https://humaflare0.gumroad.com/l/xjvjqt" class="nav-badge">Get the Pack</a>
+</nav></header>
+<main id="main-content">
+<section class="cp-hero" aria-labelledby="cp-title">
+<span class="cp-badge">✦ FREE DEVELOPER RESOURCES + PRO BUNDLE</span>
+<h1 id="cp-title">Stop Getting Generic Answers from <em>Claude.</em></h1>
+<p class="cp-lead">Copy these 2 free XML system prompts to structure your AI workflows—or unlock all 10 production-ready templates in The Ultimate Claude Mastery Pack.</p>
+<div class="cp-hero-actions"><a class="cp-btn" href="https://humaflare0.gumroad.com/l/xjvjqt" target="_blank" rel="noopener noreferrer">Get the Full 12-Page Mastery Pack ($9) <span aria-hidden="true">→</span></a></div>
+</section>
+<section aria-labelledby="free-prompts-title">
+<div class="cp-section-head"><span class="cp-kicker">Start free</span><h2 id="free-prompts-title">2 Free Sample XML Prompts</h2><p>Copy a prompt, customize the bracketed fields, and paste it into Claude.</p></div>
+<div class="cp-prompts">
+<article class="cp-card">
+<div class="cp-card-head"><div><h3>Frontend UI &amp; Landing Page Architect (Claude Artifacts)</h3><p>A structured brief for polished, responsive frontend builds.</p></div><span class="cp-number" aria-hidden="true">01</span></div>
+<div class="cp-code-wrap"><div class="cp-code-label"><span>XML SYSTEM PROMPT</span><button class="cp-copy" type="button" data-copy="prompt-one">Copy Prompt</button></div>
+<pre class="cp-code" id="prompt-one"><code>&lt;role&gt;
+You are a Senior UI/UX Designer and Frontend Engineer specializing in modern, responsive web interfaces using Tailwind CSS and vanilla JavaScript.
+&lt;/role&gt;
+
+&lt;context&gt;
+Project Type: [e.g., AI SaaS Landing Page / Developer Portfolio]
+Target Audience: [INSERT AUDIENCE]
+Visual Style: [e.g., Dark mode with glassmorphism, clean typography, high contrast]
+&lt;/context&gt;
+
+&lt;instructions&gt;
+1. Build a single-file responsive layout using Tailwind CSS via CDN.
+2. Include a sticky navbar, hero section with CTA, 3-column bento-grid features section, pricing cards, and footer.
+3. Add smooth hover transitions and mobile menu toggle logic in vanilla JS.
+4. Use realistic, industry-specific copy—never use "Lorem Ipsum".
+&lt;/instructions&gt;
+
+&lt;output_format&gt;
+Outline the color palette in 3 bullet points, then provide the complete, self-contained HTML code ready to preview in Claude Artifacts.
+&lt;/output_format&gt;</code></pre></div>
+</article>
+<article class="cp-card">
+<div class="cp-card-head"><div><h3>The "Prompt Fixer" Meta-Prompt</h3><p>Turn a rough instruction into a clearer, higher-precision XML prompt.</p></div><span class="cp-number" aria-hidden="true">02</span></div>
+<div class="cp-code-wrap"><div class="cp-code-label"><span>XML SYSTEM PROMPT</span><button class="cp-copy" type="button" data-copy="prompt-two">Copy Prompt</button></div>
+<pre class="cp-code" id="prompt-two"><code>&lt;role&gt;
+You are an expert Prompt Engineer specializing in Anthropic's Claude XML prompting architecture.
+&lt;/role&gt;
+
+&lt;rough_prompt&gt;
+[PASTE YOUR BASIC PROMPT HERE]
+&lt;/rough_prompt&gt;
+
+&lt;instructions&gt;
+Rewrite my rough prompt into a structured, high-precision XML prompt using &lt;role&gt;, &lt;context&gt;, &lt;instructions&gt;, &lt;constraints&gt;, and &lt;output_format&gt; tags. Eliminate ambiguity and add quality guardrails so Claude delivers an expert-level output on the first try.
+&lt;/instructions&gt;</code></pre></div>
+</article>
+</div>
+</section>
+<section class="cp-upsell" id="mastery-pack" aria-labelledby="mastery-title">
+<div class="cp-upsell-top">✦ The complete toolkit · 12-page PDF</div>
+<h2 id="mastery-title">Want All 10 Plug-and-Play XML System Prompts?</h2>
+<p>Go beyond the free samples with a practical prompt pack designed to support coding, automation, project setup, content workflows, and business analysis.</p>
+<ul class="cp-includes">
+<li>Surgical Bug Hunter &amp; Code Refactorer</li>
+<li>AI Agent &amp; Workflow Blueprint Architect (Python / n8n)</li>
+<li>Claude Projects "Master System Instruction"</li>
+<li>Viral Content &amp; Short-Form Video Repurposing Engine</li>
+<li>Automated Customer Support, REST API Schema &amp; Competitor Gap Analyzer Prompts</li>
+</ul>
+<div class="cp-upsell-actions"><a class="cp-btn" href="https://humaflare0.gumroad.com/l/xjvjqt" target="_blank" rel="noopener noreferrer">Download Instant PDF Pack ($9) <span aria-hidden="true">→</span></a><span class="cp-instant">Instant digital download · 12-page PDF</span></div>
+</section>
+<p class="cp-footer-note">Free prompts by SnipVault. Customize the placeholders before using each prompt.</p>
+</main>
+<footer>
+<p>&copy; 2026 <strong>SnipVault</strong> &mdash; Free code snippets and developer resources &nbsp;&middot;&nbsp; <a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/#snippets">Browse Snippets</a></p>
+<p style="margin-top:6px;">Built with &#10084;&#65039; for developers worldwide</p>
+</footer>
+<div class="cp-toast" id="copy-toast" role="status" aria-live="polite">Copied!</div>
+<script>
+(() => {
+  const toast = document.getElementById('copy-toast');
+  let toastTimer;
+  async function copyPrompt(button) {
+    const target = document.getElementById(button.dataset.copy);
+    if (!target) return;
+    try {
+      const text = target.innerText;
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const helper = document.createElement('textarea');
+        helper.value = text; helper.style.position = 'fixed'; helper.style.opacity = '0';
+        document.body.appendChild(helper); helper.select();
+        const copied = document.execCommand('copy'); helper.remove();
+        if (!copied) throw new Error('Copy command failed');
+      }
+      toast.textContent = 'Copied!'; toast.classList.add('show');
+      button.textContent = 'Copied!';
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => { toast.classList.remove('show'); button.textContent = 'Copy Prompt'; }, 1800);
+    } catch (error) {
+      toast.textContent = 'Copy failed — select the prompt and press Ctrl+C.';
+      toast.classList.add('show'); window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+  }
+  document.querySelectorAll('[data-copy]').forEach(button => button.addEventListener('click', () => copyPrompt(button)));
+})();
+</script>
+</body>
+</html>
