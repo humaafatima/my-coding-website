@@ -402,28 +402,6 @@ pre::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
 }
 .toggle-preview:hover { border-color: var(--accent2); color: var(--accent2); }
 
-/* ── Ad Slots ── */
-.ad-slot {
-  max-width: 1200px;
-  margin:    0 auto 2rem;
-  padding:   0 2rem;
-}
-.ad-inner {
-  background:    var(--bg2);
-  border:        1px dashed var(--border);
-  border-radius: var(--radius);
-  padding:       1.5rem;
-  text-align:    center;
-  color:         var(--muted);
-  font-size:     0.8rem;
-}
-.ad-inner span {
-  display:    block;
-  font-size:  0.7rem;
-  margin-top: 4px;
-  opacity:    0.6;
-}
-
 /* ── No Results ── */
 .no-results {
   text-align:  center;

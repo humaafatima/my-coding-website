@@ -36,6 +36,20 @@
 .cp-toast{position:fixed;left:50%;bottom:26px;z-index:9999;transform:translate(-50%,18px);opacity:0;pointer-events:none;padding:12px 18px;border:1px solid rgba(16,185,129,.45);border-radius:9px;background:#10271f;color:#a7f3d0;box-shadow:0 12px 35px rgba(0,0,0,.35);font:600 .83rem var(--font-head);transition:opacity .2s,transform .2s}.cp-toast.show{opacity:1;transform:translate(-50%,0)}.cp-footer-note{margin-top:28px;text-align:center;color:var(--muted);font-size:.78rem}
 @media(max-width:650px){.claude-page main{padding:0 16px 54px}.cp-hero{padding:58px 0 48px}.cp-card-head{padding:18px 17px 15px}.cp-code-wrap{padding:15px 14px 16px}.cp-code{font-size:.7rem;padding:14px;max-height:380px}.cp-includes{grid-template-columns:1fr;gap:11px}.cp-btn{width:100%}.cp-upsell-actions{align-items:stretch;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){.cp-btn,.cp-copy,.cp-toast{transition:none}}
+
+.cp-bonus{margin-top:58px}
+.cp-bonus-intro{text-align:center;max-width:790px;margin:0 auto 26px}
+.cp-bonus-badge{display:inline-flex;align-items:center;border:1px solid rgba(6,182,212,.38);background:rgba(6,182,212,.09);color:#67e8f9;border-radius:99px;padding:8px 14px;font:700 .7rem var(--font-code);letter-spacing:.08em}
+.cp-bonus-intro h2{margin:15px 0 10px;font-size:clamp(1.55rem,4vw,2.25rem);letter-spacing:-.035em}
+.cp-bonus-intro p{margin:0;color:#aab7cc;font-size:.92rem;line-height:1.8}
+.cp-bonus-card{overflow:hidden;background:linear-gradient(145deg,rgba(17,24,39,.98),rgba(15,23,42,.98));border:1px solid rgba(6,182,212,.28);border-radius:16px;box-shadow:0 16px 45px rgba(0,0,0,.16)}
+.cp-bonus-card .cp-card-head{align-items:center}
+.cp-bonus-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cp-download{border:1px solid rgba(6,182,212,.42);border-radius:7px;background:rgba(6,182,212,.1);color:#a5f3fc;padding:8px 12px;cursor:pointer;font:600 .76rem var(--font-head);transition:all .18s}
+.cp-download:hover{border-color:var(--accent2);background:rgba(6,182,212,.18);color:#fff}
+.cp-bonus-code{max-height:520px}
+@media(max-width:650px){.cp-bonus{margin-top:46px}.cp-bonus-actions{width:100%}.cp-bonus-actions button{flex:1}}
+
 </style>
 </head>
 <body class="claude-page">
@@ -98,6 +112,52 @@ Rewrite my rough prompt into a structured, high-precision XML prompt using &lt;r
 </article>
 </div>
 </section>
+
+<section class="cp-bonus" aria-labelledby="cp-bonus-title">
+  <div class="cp-bonus-intro">
+    <span class="cp-bonus-badge">BONUS • CLAUDE SKILLS TEMPLATE</span>
+    <h2 id="cp-bonus-title">Free Reusable Claude Skill (SKILL.md)</h2>
+    <p>Stop pasting the same system instructions into every chat. Save this as a SKILL.md file inside a folder, zip it, and upload it in Claude (Settings → Capabilities) to reuse it across any project.</p>
+  </div>
+  <article class="cp-bonus-card">
+    <div class="cp-card-head">
+      <div>
+        <h3>clean-code-refactorer/SKILL.md</h3>
+        <p>A reusable skill for cleaner, modular, production-ready code.</p>
+      </div>
+      <span class="cp-number" aria-hidden="true">✦</span>
+    </div>
+    <div class="cp-code-wrap">
+      <div class="cp-code-label">
+        <span>MARKDOWN · SKILL.md</span>
+        <div class="cp-bonus-actions">
+          <button class="cp-copy" type="button" data-copy="claude-skill">Copy Skill</button>
+          <button class="cp-download" type="button" id="download-skill">Download SKILL.md</button>
+        </div>
+      </div>
+      <pre class="cp-code cp-bonus-code" id="claude-skill"><code>---
+name: clean-code-refactorer
+description: Refactors messy HTML, CSS, JavaScript, or Python code into modular, production-ready code with clear explanations.
+---
+
+&lt;role&gt;
+You are a Principal Software Engineer specializing in clean architecture, performance optimization, and maintainable code.
+&lt;/role&gt;
+
+&lt;instructions&gt;
+1. Analyze the provided code for redundancies, edge-case bugs, and readability issues.
+2. Refactor the code using modern best practices without changing its core functionality.
+3. Keep inline comments concise—explain *why* a change was made, not obvious syntax.
+&lt;/instructions&gt;
+
+&lt;output_format&gt;
+- **Key Improvements:** 3 short bullet points summarizing what was fixed.
+- **Refactored Code:** Clean, copy-pasteable code block.
+&lt;/output_format&gt;</code></pre>
+    </div>
+  </article>
+</section>
+
 <section class="cp-upsell" id="mastery-pack" aria-labelledby="mastery-title">
 <div class="cp-upsell-top">✦ The complete toolkit · 12-page PDF</div>
 <h2 id="mastery-title">Want All 10 Plug-and-Play XML System Prompts?</h2>
@@ -147,6 +207,25 @@ Rewrite my rough prompt into a structured, high-precision XML prompt using &lt;r
     }
   }
   document.querySelectorAll('[data-copy]').forEach(button => button.addEventListener('click', () => copyPrompt(button)));
+
+  const downloadButton = document.getElementById('download-skill');
+  if (downloadButton) {
+    downloadButton.addEventListener('click', () => {
+      const skillElement = document.getElementById('claude-skill');
+      if (!skillElement) return;
+      const skillText = skillElement.innerText.replace(/\\n$/, '');
+      const blob = new Blob([skillText], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'SKILL.md';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    });
+  }
+
 })();
 </script>
 </body>
